@@ -200,8 +200,8 @@ if (timeSelect && confirmTimeBtn && timeConfirmation) {
         confirmTimeBtn.textContent = 'Sent!';
         timeConfirmation.textContent =
             chosenTime === 'Now'
-                ? 'Yay! See you right now 💕'
-                : `Yay! Can't wait to see you at ${chosenTime} 💕`;
+                ? "I'll be seeing you soon love 💕"
+                : `I'll see you around ${chosenTime} 💕`;
         timeConfirmation.classList.add('Show');
     });
 }
