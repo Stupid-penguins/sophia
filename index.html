@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To my love</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="Objects"> 
+        <div class="Circle"></div>
+        <div class="Circle SC"></div>
+    </div>
+
+    
+        <div id="StartScreenT" class="ContainerStart">
+            <h1 id="MainText">Hello Sophia. </h1>
+            
+            <button disabled id="ProceedButton" onclick="StartAnim()"><svg viewBox="0 0 24 24" height="75px" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g transform="translate(0 -1028.4)"> <path d="m7 1031.4c-1.5355 0-3.0784 0.5-4.25 1.7-2.3431 2.4-2.2788 6.1 0 8.5l9.25 9.8 9.25-9.8c2.279-2.4 2.343-6.1 0-8.5-2.343-2.3-6.157-2.3-8.5 0l-0.75 0.8-0.75-0.8c-1.172-1.2-2.7145-1.7-4.25-1.7z" fill="#e74c3c"></path> </g> </g></svg></button>
+            <button id="SkipButton" onclick="SkipStart()">Skip &rarr;</button>
+        </div>
+    
+        
+
+    <div class="MainSector" id="Main">
+        <img src="Envelope.jpeg" id="ButtonEnvelope" class="Envelope" alt="">
+
+        <div id="PageContent" class="PageContent">
+            <div id="Page2" class="ImagesLove">
+                <div class="PhotoRow">
+                    <img src="images/photo-01.jpg" alt="">
+                    <div class="PhotoText">Sophia, from the day ive met you, you've been nothing but nice and sweet to you words cant express how much nicer i wish i was to you, all you do is make me happy. I wish i can give you the world but i cant so i atleast try to make you laugh.</div>
+                </div>
+                <div class="PhotoRow Tall">
+                    <img src="images/photo-02.jpg" alt="">
+                    <div class="PhotoText">I never knew how all of a sudden i would enjoy hanging out with a person as much as i love hanging out with you, to be with you is to be at peace and loved.</div>
+                </div>
+                <div class="PhotoRow">
+                    <img src="images/photo-03.jpg" alt="">
+                    <div class="PhotoText">Everyday when i see your smile it gives me another reason to keep perservering in whatever i need to do.</div>
+                </div>
+                <div class="PhotoRow Tall">
+                    <img src="images/photo-04.jpg" alt="">
+                    <div class="PhotoText">I remember all our first moment and then i love how being with you makes me feel that teenage love that you would see in movies growing up.</div>
+                </div>
+                <div class="PhotoRow">
+                    <img src="images/photo-05.jpg" alt="">
+                    <div class="PhotoText">To be loving you can be difficult but the result of seeing your happy smile everyday makes all difficult times weve ever had always worth it your the only one i truly want in this lifetime Sophia.</div>
+                </div>
+                <div class="PhotoRow">
+                    <img src="images/photo-06.jpg" alt="">
+                    <div class="PhotoText">I love all the times ive had with you, the funny ones, the embarassing ones, even the fun ones. All of my time with you has been a roller coaster of emotions and feelings all of which that ive enjoyed tot he fullest</div>
+                </div>
+                <div class="PhotoRow">
+                    <img src="images/photo-07.jpg" alt="">
+                    <div class="PhotoText">There isnt a day i dont go without wishing i could see you, to have your presence intermingle with my presence is what has me whole as a person. Without you i am not myself. I love you sophia.</div>
+                </div>
+                <div class="PhotoRow">
+                    <img src="images/photo-08.jpg" alt="">
+                    <div class="PhotoText">If every word i said could make you laugh id talk for hours and hours. To make you laugh feels like the biggest acomplishment ever. I love to see your eyes struggle to stay open and have you strugle to breath (pause....) as you die laughing to one of my jokes. your laugh will always be one of my favourite things about you</div>
+                </div>
+                <div class="PhotoRow">
+                    <img src="images/photo-09.jpg" alt="">
+                    <div class="PhotoText">As much as i say i hate it and as much as you hate it, your mood swings give you so much character and it adds depth to our hangotus. i never know what version im gonna get of you in a day and it honestly adds some mystery to this relationship. as much you may think i hate it, its truly somehting i dont think i can love you without.</div>
+                </div>
+                <div class="PhotoRow">
+                    <img src="images/photo-10.jpg" alt="">
+                    <div class="PhotoText">I love how you can adapt to situations so well. Your so smart its not somehting i ever envisioned id be with such a smart person who cared about the future as much as you and for that im grateful, who knows even when im broke i think you got us out the bad times 🤪.</div>
+                </div>
+                <div class="PhotoRow">
+                    <img src="images/photo-11.jpg" alt="">
+                    <div class="PhotoText">Theres so many more words i have for you but ive always wanted to make you a website. Something cute and youll actually apprecaite. I hope...</div>
+                </div>
+            </div>
+
+            <div>
+                <h1 id="SecondaryText">Hello Sophia. </h1>
+
+            </div>
+            <div class="TimePicker">
+                <div class="TimeControls">
+                    <select name="time" id="time-select" class="TimeSelect">
+                        <option value="" disabled selected>Pick a time...</option>
+                        <option value="Now">Now!</option>
+                        <option value="8:45 PM">8:45 PM</option>
+                        <option value="9:00 PM">9:00 PM</option>
+                        <option value="9:15 PM">9:15 PM</option>
+                        <option value="9:30 PM">9:30 PM</option>
+                        <option value="9:45 PM">9:45 PM</option>
+                        <option value="10:00 PM">10:00 PM</option>
+                        <option value="10:15 PM">10:15 PM</option>
+                        <option value="10:30 PM">10:30 PM</option>
+                        <option value="10:45 PM">10:45 PM</option>
+                        <option value="11:00 PM">11:00 PM</option>
+                    </select>
+                    <button type="button" id="ConfirmTimeButton" class="ConfirmTimeBtn" disabled>Confirm</button>
+                </div>
+                <p id="TimeConfirmation" class="TimeConfirmation" aria-live="polite"></p>
+            </div>
+        </div>
+
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,515 @@
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/metropolis@5.3.0/index.css');
+
+* {
+    transition: cubic-bezier(0.55, 0.055, 0.675, 0.19) .5s;
+}
+
+html, body {
+    margin: 0;
+    overflow-x: clip;
+}
+
+/* vw = % of screen width, so the circles grow and shrink with the window */
+.Circle {
+    position: absolute;
+    width: 25vw;
+    height: 25vw;
+    border-radius: 50%;   /* turns the square into a circle */
+    background-color: #fc8d97;
+    top: -9vw;
+    left: -7vw;
+    z-index: 14;
+    animation: Float 14s infinite ease-in-out;
+}
+
+.SC {
+    background-color: #fc8d9780;
+    top: -11.8vw;
+    left: 2.8vw;
+    /* different speed + start point so the two circles don't move in sync */
+    animation: Float 16s -3s infinite ease-in-out reverse;
+}
+
+/* Small drift and grow, stays in the corner */
+@keyframes Float {
+    0%   { transform: translate(0, 0) scale(1); }
+    33%  { transform: translate(1.5vw, 1vw) scale(1.08); }
+    66%  { transform: translate(-1vw, 1.5vw) scale(0.95); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+.ContainerStart {
+    height: 100vh;
+    display: flex;
+    justify-content: center !important;
+    align-items: center;
+    flex-direction: column;
+}
+
+
+.MainSector {
+    opacity: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.MainSector.MainVisible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Hidden until the envelope goes away, then glides smoothly up to the top */
+.PageContent {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.PageContent.Reveal {
+    display: flex;
+    animation: RiseToTop 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes RiseToTop {
+    from {
+        opacity: 0;
+        transform: translateY(35vh);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Photos stacked in one column down the middle of the page */
+.ImagesLove {
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;               /* space between rows */
+    width: min(90vw, 1000px); /* never wider than 1000px, shrinks on phones */
+    margin: 40px auto;
+}
+
+/* One row = photo + space for text beside it */
+.PhotoRow {
+    border-radius: 20px;
+    z-index: 11 !important;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+}
+
+.PhotoRow:hover img{
+    width: 60%;
+    transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 1s;
+}
+.PhotoRow:hover{
+    font-size:x-large;
+    transition: .1s !important;
+}
+
+/* Every 2nd row flips, so the photo goes on the right */
+.PhotoRow:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* Your text goes in here, it fills the space next to the photo */
+.PhotoText {
+    flex: 1;
+}
+
+.ImagesLove img {
+    width: 55%;               /* photo takes about half the row */
+    height: auto;             /* keep the photo's shape */
+    display: block;
+    border: 6px solid white;
+    border-radius: 20px;      /* smooth corners */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Tall (portrait) photos get a smaller width so they don't tower over the rest */
+.PhotoRow.Tall img {
+    width: 35%;
+}
+
+.Envelope {
+    z-index: 10;
+   width: 50%;
+   position: fixed;     /* Keeps it centered even if the user scrolls */
+  top: 50%;            /* Moves the top edge to the middle of the screen */
+  left: 50%;           /* Moves the left edge to the middle of the screen */
+  transform: translate(-50%, -50%); /* Pulls the item perfectly back onto its own center */
+  animation: ShakeMove 3s infinite forwards ease-in-out;
+  transition: .5s;
+}
+.Envelope:hover {
+    width: 65%;
+    animation: ShakeMove .5s infinite forwards ease-in-out;
+}
+.Envelope:active {
+    width: 25%;
+    animation: ShakeMove .25s infinite forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.ContainerStart button {
+    margin-top: 25%;
+    transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 1s;
+    appearance: none;
+    background-color: transparent;
+    position: relative;
+    z-index: 10;
+    border: none;
+}
+.ContainerStart button:active svg{
+    height: 125px;
+    transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) .4s;
+}
+.ContainerStart button:disabled svg path{
+    fill: rgba(139, 139, 139, 0.24);
+    transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) .4s;
+}
+.ContainerStart button:disabled svg{
+    height: 20px;
+}
+
+#SkipButton {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    margin-top: 0;
+    padding: 10px 20px;
+    border: 2px solid #fc8d97;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #fc8d97;
+    font-family: 'Metropolis', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    z-index: 20;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+#SkipButton:hover {
+    background-color: #fc8d97;
+    color: white;
+    transform: scale(1.05);
+}
+
+@keyframes DestroyStartScreen {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes ShakeMove {
+    
+    0%   { transform: translate(-50%, -50%) rotate(0deg); }
+    25%  { transform: translate(-50%, -50%) rotate(-5deg); }
+    50%  { transform: translate(-50%, -50%) rotate(5deg); }
+    75%  { transform: translate(-50%, -50%) rotate(-5deg); }
+    100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+/* Grows a bit and fades out. Keep translate in every step so it stays centered */
+@keyframes DestroyEnvelope {
+    from {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translate(-50%, -50%) scale(1.6);
+        opacity: 0;
+    }
+}
+
+/* .Envelope.EnvelopeDestroyAnim beats .Envelope:hover / :active,
+   so the shake can't take over while the mouse is still on it */
+.Envelope.EnvelopeDestroyAnim {
+    animation: DestroyEnvelope 0.8s 1 forwards cubic-bezier(0.165, 0.84, 0.44, 1);
+    pointer-events: none;
+}
+
+.AnimationDSS {
+    animation: DestroyStartScreen 1s forwards;
+    pointer-events: none;
+}
+
+#MainText {
+    position: absolute;
+    top: 50%;
+    font-family: 'Metropolis', sans-serif;
+    font-weight: 900;
+    border-right: .10em solid #fc8d97;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    letter-spacing: .15em;
+    white-space: pre-wrap;
+    overflow: hidden;
+    animation: blink-caret .75s step-end infinite;
+}
+
+#SecondaryText {
+    margin-top: 10em;
+    margin-bottom: 1.5em;
+    font-family: 'Metropolis', sans-serif;
+    font-weight: 900;
+    border-right: .10em solid #fc8d97;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    letter-spacing: .15em;
+    white-space: pre-wrap;
+    overflow: hidden;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    animation: blink-caret .75s step-end infinite;
+}
+
+.TimePicker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16vh;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.TimePicker.Show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.TimeControls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.ConfirmTimeBtn {
+    font-family: 'Metropolis', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    background-color: #fc8d97;
+    border: 2.5px solid #fc8d97;
+    border-radius: 999px;
+    padding: 16px 32px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(252, 141, 151, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+}
+
+.ConfirmTimeBtn:hover:not(:disabled) {
+    background-color: #f67380;
+    border-color: #f67380;
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 10px 26px rgba(252, 141, 151, 0.45);
+}
+
+.ConfirmTimeBtn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.ConfirmTimeBtn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.TimeConfirmation {
+    margin: 6px 0 0;
+    min-height: 1.5em;
+    font-family: 'Metropolis', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: #e05d6d;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.TimeConfirmation.Show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.TimeSelect {
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: 'Metropolis', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    color: #333;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23fc8d97' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 18px;
+    border: 2.5px solid #fc8d97;
+    border-radius: 999px;
+    padding: 16px 54px 16px 28px;
+    min-width: 240px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(252, 141, 151, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+
+
+/* The typewriter cursor effect */
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: #fc8d97; }
+}
+
+/* Mobile-friendly layout */
+@media (max-width: 768px) {
+    .Circle {
+        width: 38vw;
+        height: 38vw;
+        top: -12vw;
+        left: -10vw;
+    }
+
+    .SC {
+        top: -15vw;
+        left: 8vw;
+    }
+
+    .ContainerStart {
+        gap: 36px;
+        padding: 24px 16px;
+        box-sizing: border-box;
+    }
+
+    #MainText {
+        position: relative;
+        top: auto;
+        max-width: 90vw;
+        padding: 0 8px;
+        font-size: clamp(1.15rem, 5.2vw, 1.75rem);
+        letter-spacing: 0.08em;
+        line-height: 1.4;
+        box-sizing: border-box;
+    }
+
+    .ContainerStart button {
+        margin-top: 0;
+    }
+
+    #SkipButton {
+        bottom: 20px;
+        right: 20px;
+        padding: 9px 16px;
+        font-size: 0.85rem;
+    }
+
+    .Envelope {
+        width: 76%;
+    }
+
+    .Envelope:hover {
+        width: 82%;
+    }
+
+    .Envelope:active {
+        width: 64%;
+    }
+
+    .ImagesLove {
+        width: 92vw;
+        gap: 38px;
+        margin: 28px auto;
+    }
+
+    .PhotoRow,
+    .PhotoRow:nth-child(even) {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .ImagesLove img {
+        width: 100%;
+        max-width: 440px;
+        border-width: 5px;
+        box-sizing: border-box;
+    }
+
+    .PhotoRow.Tall img {
+        width: 78%;
+        max-width: 340px;
+    }
+
+    .PhotoRow:hover {
+        font-size: inherit;
+    }
+
+    .PhotoRow:hover img {
+        width: 100%;
+    }
+
+    .PhotoRow.Tall:hover img {
+        width: 78%;
+    }
+
+    .PhotoText {
+        font-size: 1rem;
+        line-height: 1.6;
+        padding: 0 6px;
+    }
+
+    #SecondaryText {
+        margin-top: 3.5em;
+        margin-bottom: 1.2em;
+        max-width: 90vw;
+        font-size: clamp(1.2rem, 5.5vw, 1.8rem);
+        letter-spacing: 0.08em;
+        line-height: 1.35;
+    }
+
+    .TimePicker {
+        width: 100%;
+        padding: 0 16px;
+        box-sizing: border-box;
+        margin-bottom: 12vh;
+    }
+
+    .TimeControls {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .TimeSelect,
+    .ConfirmTimeBtn {
+        width: min(82vw, 280px);
+        box-sizing: border-box;
+    }
+}
